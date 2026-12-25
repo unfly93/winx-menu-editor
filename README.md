@@ -12,24 +12,33 @@ keeping the stock Windows menu structure and order. **Win+X Menu Editor** is
 designed as a free-form layout and custom command-line editor:
 
 - **Full-menu reordering:** Freely reorder, hide, or insert separators anywhere
-  across all native Win+X items and custom slots.
+  across all native Win+X items and custom commands.
 - **Arbitrary custom commands:** Launch any executable, `.msc`, `.cpl`, URI, or
-  command with custom arguments, working directory, and optional UAC elevation
-  (e.g. launching Windows PowerShell inside Windows Terminal).
+  command with custom arguments, working directory, optional UAC elevation, and
+  optional `&` access keys (e.g. launching Windows PowerShell inside Windows
+  Terminal).
 - **Native item renaming:** Override display labels of individual stock items
-  while leaving unmodified ones native.
+  while preserving their native access keys (or assigning a new one with `&`)
+  and leaving unmodified items native.
 - **Lossless stock restoration:** Reinsert deleted native items back into their
   original Windows 11 positions without removing or displacing custom commands.
 
 ## Features
 
-- **Compact single-line ordering (`menuOrder`).** Each row in Windhawk's Visual
-  mode is a single compact dropdown. Reorder with up/down arrows, remove a row
-  to hide it, or add `separator` and `custom1`..`custom10` slots anywhere.
-- **Ready out of the box.** Ships with the complete native Windows 11 Win+X
-  menu order plus **Windows PowerShell** and **Windows PowerShell (Admin)**
-  launched inside **Windows Terminal** (`wt.exe -p "Windows PowerShell"`) right
-  below Terminal / Terminal (Admin).
+- **Unified ordering (`menuOrder`).** Reorder native items, separators, and
+  custom commands in one list using up/down arrows, or remove a row to hide it.
+  Custom commands are matched directly by **Display name** (no slot numbers to
+  cross-reference, and no fixed 10-slot cap).
+- **Windows Terminal PowerShell presets.** Includes ready-to-enable
+  **Windows PowerShell** and **Windows PowerShell (Admin)** presets targeting
+  Windows Terminal's built-in profile GUID
+  (`wt.exe -p "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}"`) so they keep working
+  even if the profile is renamed. Both are disabled by default to avoid
+  duplicating the stock Terminal entries on a fresh Windows 11 install; enable
+  either preset in **Custom commands** to show it right below Terminal (Admin).
+- **Access key (`&`) support.** Renamed stock items automatically keep their
+  native Win+X access keys unless overridden with `&`, and custom commands can
+  define access keys by prefixing a letter with `&` (use `&&` for a literal `&`).
 - **Automatic fallback & lossless stock restoration.**
   - Any enabled command in `customItems` omitted from `menuOrder` is
     automatically appended to the end of the menu so nothing is silently lost.
@@ -53,9 +62,10 @@ designed as a free-form layout and custom command-line editor:
    and compile it.
 3. Open the mod's **Settings** tab (if upgrading from an older layout, click
    **Reset to defaults** once).
-4. Use **Win+X menu order** to reorder, hide, or add native items, separators,
-   and `custom1`..`custom10` slots, and configure your commands under **Custom
-   commands**. Changes take effect immediately without restarting Explorer.
+4. Configure your commands under **Custom commands**, and use **Win+X menu
+   order** to reorder, hide, or insert native items, separators, and **Custom
+   command** rows (by entering the matching Display name). Changes take effect
+   immediately without restarting Explorer.
 
 ## Compatibility
 

@@ -3,6 +3,24 @@
 Customize the native Windows 11 **Win+X** menu (right-click the Start button)
 with a compact, Visual-mode-friendly configuration layout.
 
+![Win+X Menu Editor preview](https://raw.githubusercontent.com/unfly93/winx-menu-editor/main/preview.png)
+
+## How it differs from Quick Link Menu
+
+`Quick Link Menu` focuses on offering a built-in catalog of shortcuts while
+keeping the stock Windows menu structure and order. **Win+X Menu Editor** is
+designed as a free-form layout and custom command-line editor:
+
+- **Full-menu reordering:** Freely reorder, hide, or insert separators anywhere
+  across all native Win+X items and custom slots.
+- **Arbitrary custom commands:** Launch any executable, `.msc`, `.cpl`, URI, or
+  command with custom arguments, working directory, and optional UAC elevation
+  (e.g. launching Windows PowerShell inside Windows Terminal).
+- **Native item renaming:** Override display labels of individual stock items
+  while leaving unmodified ones native.
+- **Lossless stock restoration:** Reinsert deleted native items back into their
+  original Windows 11 positions without removing or displacing custom commands.
+
 ## Features
 
 - **Compact single-line ordering (`menuOrder`).** Each row in Windhawk's Visual
@@ -41,7 +59,7 @@ with a compact, Visual-mode-friendly configuration layout.
 
 ## Compatibility
 
-Requires Windows 11 x64 with the standard XAML Win+X menu. Mods that replace
+Requires Windows 11 (x64; ARM64 untested) with the standard XAML Win+X menu. Mods that replace
 the Windows 11 Win+X menu with the legacy Windows 10 Win32 menu are
 incompatible. Compatible with Windhawk 1.7.3+ (uses `#! $showIf` / `#! $hideIf`
 compatibility annotations that activate automatically on Windhawk 2.0+).

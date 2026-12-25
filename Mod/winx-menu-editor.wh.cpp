@@ -4,8 +4,9 @@
 // @name:zh-CN      Win+X 菜单编辑器
 // @description     Customize the native Windows 11 Win+X menu with a compact single-line order list, custom commands (including Windows Terminal PowerShell & Admin), and power submenu controls
 // @description:zh-CN 使用紧凑单行列表自定义 Windows 11 原版 Win+X 菜单：轻松拖拽排序、隐藏或重命名原生项，自由添加自定义程序与分隔线（开箱即用支持在 Windows 终端中打开 PowerShell 及管理员版）
-// @version         1.3.0
-// @author          DSN_Windhawk_Mods
+// @version         1.0.0
+// @author          unfly93
+// @github          https://github.com/unfly93
 // @license         MIT
 // @include         explorer.exe
 // @architecture    x86-64
@@ -28,22 +29,40 @@ with a compact, Visual-mode-friendly configuration layout.
   menu order plus **Windows PowerShell** and **Windows PowerShell (Admin)**
   launched inside **Windows Terminal** (`wt.exe -p "Windows PowerShell"`) right
   below Terminal / Terminal (Admin).
-- **Automatic fallback for custom commands.** Any enabled command in
-  `customItems` that you forgot to place in `menuOrder` is automatically
-  appended to the end of the menu so nothing gets silently dropped.
+- **Automatic fallback & lossless stock restoration.**
+  - Any enabled command in `customItems` omitted from `menuOrder` is
+    automatically appended to the end of the menu so nothing is silently lost.
+  - Enable **Restore removed stock items (keep custom items)**
+    (`restoreMissingStockItems`) under **General settings** to automatically
+    reinsert deleted native Win+X items at their original Windows 11 positions
+    without removing or displacing your custom commands.
 - **Native fidelity & safe restore.** Unmodified stock items reuse the original
-  XAML elements (keeping native access keys, localization, and dynamic *Update
-  and shut down* items). When the menu closes, the original Win+X menu is
-  restored cleanly.
+  XAML elements (preserving native access keys, system display language, and
+  dynamic *Update and shut down* items). When the menu closes, the original
+  Win+X menu is restored cleanly.
 - **Optional power submenu & stock renames.** Customize the *Shut down or sign
-  out* submenu (including optional *Lock*) or rename specific stock items
-  without cluttering the main layout.
+  out* submenu (including an optional *Lock* action) or rename specific stock
+  items without cluttering the main layout.
+
+## Usage
+
+1. Install or compile this mod in [Windhawk](https://windhawk.net/).
+2. Open the mod's **Settings** tab.
+3. Use **Win+X menu order** to reorder, hide, or add native items, separators,
+   and `custom1`..`custom10` slots, and configure your commands under **Custom
+   commands**. Changes take effect immediately without restarting Explorer.
 
 ## Compatibility
 
-Requires Windows 11 x64 with the standard XAML Win+X menu. Compatible with
-Windhawk 1.7.3+ (uses `#! $showIf` / `#! $hideIf` compatibility annotations
-that activate automatically on Windhawk 2.0+).
+Requires Windows 11 x64 with the standard XAML Win+X menu. Mods that replace
+the Windows 11 Win+X menu with the legacy Windows 10 Win32 menu are
+incompatible. Compatible with Windhawk 1.7.3+ (uses `#! $showIf` / `#! $hideIf`
+compatibility annotations that activate automatically on Windhawk 2.0+).
+
+## Credits
+
+- Based on `Quick_Link_Menu` from [CTravkin/DSN_Windhawk_Mods](https://github.com/CTravkin/DSN_Windhawk_Mods).
+- Licensed under the MIT License.
 */
 // ==/WindhawkModReadme==
 
@@ -168,7 +187,7 @@ that activate automatically on Windhawk 2.0+).
       $description:zh-CN: "开启后通过 UAC 提权（runas）启动"
       #! $showIf: {enabled: true}
   - - enabled: true
-    - name: "Windows PowerShell (管理员)"
+    - name: "Windows PowerShell (Admin)"
     - target: "wt.exe"
     - arguments: '-p "Windows PowerShell"'
     - workingDirectory: ""

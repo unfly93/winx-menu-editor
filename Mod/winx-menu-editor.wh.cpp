@@ -1,4 +1,4 @@
-﻿// ==WindhawkMod==
+// ==WindhawkMod==
 // @id              winx-menu-editor
 // @name            Win+X Menu Editor
 // @name:zh-CN      Win+X 菜单编辑器
